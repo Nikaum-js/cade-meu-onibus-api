@@ -274,6 +274,25 @@ fastify.register(stopsRoutes);
 - Não ignore o sistema de cache
 - Não crie arquivos fora da estrutura padrão
 
+## 📐 Convenções de Código
+
+### **Nomenclatura**
+- **kebab-case** para arquivos (`error-handler.ts`, `sptrans-client.ts`)
+- **PascalCase** para classes e tipos (`ResponseBuilder`, `RouteConfig`)
+- **camelCase** para variáveis e funções (`linesService`, `registerRoute`)
+
+### **Ordem de Imports**
+1. Bibliotecas externas (`fastify`, `zod`)
+2. Imports do mesmo módulo (`./service`, `./schemas`)
+3. Imports de outros módulos (`../../shared/...`)
+
+Imports relativos **sem extensão** (`./service`, não `./service.js`).
+
+### **Antes de Commitar**
+- `bun run type-check` deve passar sem erros
+- Tratamento de erro e cache configurados adequadamente
+- Documentação atualizada quando o comportamento mudar
+
 ## 🏃‍♂️ Performance
 
 ### **Cache Strategy**
